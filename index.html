@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КЛАН | СВЯТЫЕ — Высший Порядок</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@300;400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #00f2ff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(0, 242, 255, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+
+        body {
+            background: #050505;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        #snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; opacity: 0.6; }
+
+        /* Навигация */
+        .nav-panel {
+            position: fixed; top: 0; right: -100%; width: 320px; height: 100vh;
+            background: rgba(0, 0, 0, 0.98); backdrop-filter: blur(30px); z-index: 1000;
+            transition: 0.8s cubic-bezier(0.8, 0, 0.2, 1); display: flex;
+            flex-direction: column; justify-content: center; align-items: center; border-left: 2px solid var(--accent);
+        }
+        .nav-panel.active { right: 0; }
+        .nav-link { font-family: 'Oswald', sans-serif; font-size: 2rem; color: #fff; text-decoration: none; margin: 20px 0; letter-spacing: 8px; transition: 0.4s; opacity: 0.7; }
+        .nav-link:hover { opacity: 1; color: var(--accent); transform: scale(1.1); }
+
+        .btn-menu { position: fixed; top: 40px; right: 40px; z-index: 1001; display: flex; align-items: center; gap: 20px; cursor: pointer; }
+        .hint-text { font-family: 'Oswald'; color: var(--accent); letter-spacing: 3px; animation: pulse 2s infinite; }
+        .burger { width: 40px; height: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+        .burger span { height: 2px; width: 100%; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: 0.4s; }
+        .burger.active span:nth-child(1) { transform: translateY(12px) rotate(45deg); }
+        .burger.active span:nth-child(2) { opacity: 0; }
+        .burger.active span:nth-child(3) { transform: translateY(-12px) rotate(-45deg); }
+
+        /* Hero Section */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; padding-top: 100px; position: relative; }
+        .wings-bg { position: absolute; width: clamp(350px, 85vw, 900px); opacity: 0.2; filter: drop-shadow(0 0 20px var(--accent)); z-index: -1; animation: wings-breathe 4s ease-in-out infinite; color: var(--accent); top: 45%; left: 50%; transform: translate(-50%, -50%); }
+        @keyframes wings-breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -52%) scale(1.05); } }
+        
+        .glitch-title { font-family: 'Cinzel', serif; font-size: clamp(38px, 9vw, 110px); text-transform: uppercase; letter-spacing: 15px; background: linear-gradient(to bottom, #fff, #444); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glitch-title span { color: var(--accent); -webkit-text-fill-color: var(--accent); }
+
+        /* БЛОК ОПИСАНИЯ (КАРТОЧКА) */
+        .warning-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 30px;
+            max-width: 850px;
+            margin-top: 40px;
+            backdrop-filter: blur(10px);
+            transform: perspective(1000px) rotateX(5deg);
+            z-index: 5;
+        }
+        .doom-text { font-size: clamp(0.8rem, 2.5vw, 0.95rem); line-height: 1.8; color: #aaa; text-transform: uppercase; letter-spacing: 2px; }
+        .doom-text span { color: var(--accent); font-weight: 700; }
+
+        /* Разделы */
+        .staff-section { padding: 100px 20px; text-align: center; position: relative; z-index: 10; }
+        h2 { font-family: 'Oswald'; margin-bottom: 50px; letter-spacing: 10px; color: var(--accent); text-transform: uppercase; }
+
+        .owner-container { display: flex; gap: 20px; justify-content: center; margin-bottom: 60px; flex-wrap: wrap; }
+        .owner-card { border: 1px solid var(--accent); padding: 25px 50px; text-decoration: none; color: white; font-family: 'Oswald'; transition: 0.5s; background: rgba(0, 242, 255, 0.05); }
+        .owner-card:hover { background: var(--accent); color: #000; box-shadow: 0 0 40px var(--accent); }
+
+        .staff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .member-btn { background: var(--glass); border: 1px solid rgba(255,255,255,0.05); padding: 25px; color: #fff; text-decoration: none; font-weight: 700; transition: 0.4s; backdrop-filter: blur(10px); letter-spacing: 2px; }
+        .member-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-5px); }
+
+        /* Projects Section */
+        .project-card { background: linear-gradient(to bottom, rgba(255,255,255,0.05), transparent); border: 1px solid var(--border); padding: 30px; text-align: center; transition: 0.4s; }
+        .project-card a { font-family: 'Cinzel'; font-size: 1.5rem; color: #fff; text-decoration: none; display: block; margin-bottom: 10px; letter-spacing: 3px; }
+        .project-card span { font-size: 0.8rem; color: var(--accent); opacity: 0.6; text-transform: uppercase; letter-spacing: 2px; }
+        .project-card:hover { border-color: var(--accent); box-shadow: 0 0 30px rgba(0, 242, 255, 0.1); }
+
+        @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow"></canvas>
+
+    <div class="btn-menu" onclick="toggleMenu()">
+        <div class="hint-text">МЕНЮ</div>
+        <div class="burger" id="burgerIcon"><span></span><span></span><span></span></div>
+    </div>
+
+    <nav class="nav-panel" id="navPanel">
+        <a href="#top" class="nav-link" onclick="toggleMenu()">ГЛАВНАЯ</a>
+        <a href="#projects" class="nav-link" onclick="toggleMenu()">ПРОЕКТЫ</a>
+        <a href="#members" class="nav-link" onclick="toggleMenu()">СОСТАВ</a>
+    </nav>
+
+    <section class="hero" id="top">
+        <svg class="wings-bg" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg"><path d="M300,380 C200,350 50,250 20,100 C20,50 100,20 150,80 C180,120 250,250 300,300 C350,250 420,120 450,80 C500,20 580,50 580,100 C550,250 400,350 300,380" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+        <h1 class="glitch-title">КЛАН <span>|</span> СВЯТЫЕ</h1>
+
+        <div class="warning-card">
+            <p class="doom-text">
+                Мы — <span>последний рубеж</span>. Когда в Telegram воцаряется хаос, когда нечисть поднимает голову — <span>СВЯТЫЕ</span> выходят на охоту. Мы не ищем компромиссов. Мы не знаем пощады. Наша миссия — полная <span>дезинфекция</span> цифрового пространства. Трепещите, ибо свет правосудия ослепит вас.
+            </p>
+        </div>
+    </section>
+
+    <section class="staff-section" id="projects">
+        <h2>НАШИ ПРОЕКТЫ</h2>
+        <div class="staff-grid" id="projectGrid"></div>
+    </section>
+
+    <section class="staff-section" id="members">
+        <h2>СОВЕТ ВЛАДЫК</h2>
+        <div class="owner-container" id="ownerList"></div>
+        <h2 style="opacity: 0.5; font-size: 1.5rem;">КАРАТЕЛЬНЫЙ ОТРЯД</h2>
+        <div class="staff-grid" id="staffGrid"></div>
+    </section>
+
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDCYqVpCPzRQ0QzYDdo9I70bEEgi8QkTH8",
+            databaseURL: "https://hdhdbbdbdb-a9e72-default-rtdb.firebaseio.com",
+            projectId: "hdhdbbdbdb-a9e72"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        function toggleMenu() {
+            document.getElementById('navPanel').classList.toggle('active');
+            document.getElementById('burgerIcon').classList.toggle('active');
+        }
+
+        db.ref('clan_data').on('value', (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+            
+            const oList = document.getElementById('ownerList');
+            const sGrid = document.getElementById('staffGrid');
+            const pGrid = document.getElementById('projectGrid');
+            
+            oList.innerHTML = ''; sGrid.innerHTML = ''; pGrid.innerHTML = '';
+
+            if(data.owners) Object.values(data.owners).forEach(val => {
+                oList.innerHTML += `<a href="https://t.me/${val.replace('@','')}" target="_blank" class="owner-card"><h3>${val}</h3></a>`;
+            });
+            if(data.staff) Object.values(data.staff).forEach(val => {
+                sGrid.innerHTML += `<a href="https://t.me/${val.replace('@','')}" target="_blank" class="member-btn">${val}</a>`;
+            });
+            if(data.projects) Object.entries(data.projects).forEach(([id, proj]) => {
+                pGrid.innerHTML += `
+                    <div class="project-card">
+                        <a href="${proj.link}" target="_blank">${proj.name}</a>
+                        <span>Автор: ${proj.author}</span>
+                    </div>`;
+            });
+        });
+
+        // Снег
+        const canvas = document.getElementById('snow'); const ctx = canvas.getContext('2d');
+        let w, h, flakes = [];
+        function init() { w = window.innerWidth; h = window.innerHeight; canvas.width = w; canvas.height = h; flakes = Array.from({length: 60}, () => ({x: Math.random()*w, y: Math.random()*h, r: Math.random()*2+1, v: Math.random()*1+0.5})); }
+        function anim() { ctx.clearRect(0,0,w,h); ctx.fillStyle = "rgba(0, 242, 255, 0.3)"; ctx.beginPath(); flakes.forEach(f => { ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); f.y += f.v; if(f.y > h) f.y = -10; }); ctx.fill(); requestAnimationFrame(anim); }
+        window.addEventListener('resize', init); init(); anim();
+    </script>
+</body>
+</html>
